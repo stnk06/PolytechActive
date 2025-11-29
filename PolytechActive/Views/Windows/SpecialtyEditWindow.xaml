@@ -1,0 +1,67 @@
+﻿<Window x:Class="PolytechActive.Views.Windows.SpecialtyEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:editors="clr-namespace:PolytechActive.ViewModels.Editors"
+        mc:Ignorable="d"
+        Title="Специальность" 
+        Height="300" Width="450"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Style="{StaticResource MaterialDesignWindow}"
+        d:DataContext="{d:DesignInstance editors:SpecialtyEditorViewModel}">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="Редактирование специальности"
+                   Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                   Foreground="{StaticResource CollegePrimaryBrush}"
+                   Margin="0,0,0,20"/>
+
+        <!-- Поля ввода -->
+        <StackPanel Grid.Row="1">
+            <!-- Код специальности -->
+            <!-- UpdateSourceTrigger=PropertyChanged важен для мгновенной валидации -->
+            <TextBox Text="{Binding Code, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}"
+                     materialDesign:HintAssist.Hint="Код (например, 09.02.07)"
+                     Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                     Margin="0,0,0,15"/>
+
+            <!-- Название специальности -->
+            <TextBox Text="{Binding SpecialtyName, UpdateSourceTrigger=PropertyChanged, ValidatesOnNotifyDataErrors=True}"
+                     materialDesign:HintAssist.Hint="Название специальности"
+                     Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                     TextWrapping="Wrap"
+                     Height="80"
+                     VerticalScrollBarVisibility="Auto"
+                     AcceptsReturn="True"/>
+        </StackPanel>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <!-- Кнопка Отмена -->
+            <!-- IsCancel=True позволяет закрыть окно по нажатию Esc -->
+            <Button Content="Отмена"
+                    IsCancel="True"
+                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Margin="0,0,10,0"/>
+
+            <!-- Кнопка Сохранить -->
+            <!-- Click="SaveButton_Click" обработаем в следующем шаге -->
+            <!-- IsDefault=True позволяет нажать Enter для сохранения -->
+            <Button x:Name="SaveButton"
+                    Content="Сохранить"
+                    Click="SaveButton_Click"
+                    IsDefault="True"
+                    Style="{StaticResource MaterialDesignRaisedButton}"/>
+        </StackPanel>
+    </Grid>
+</Window>
